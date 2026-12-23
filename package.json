@@ -1,0 +1,1 @@
+{"name":"s4access-public-frontend-snapshot","version":"1.0.0","private":true,"type":"module","engines":{"node":">=20"},"scripts":{"dev":"node tools/server.mjs","start":"node tools/server.mjs","verify":"node tools/verify.mjs"}}
