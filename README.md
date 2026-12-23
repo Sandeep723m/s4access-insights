@@ -34,3 +34,7 @@ This is the **published browser source**, not a redesigned website. It preserves
 Inspect / View Source and the browser Sources panel reveal generated HTML/CSS/client bundles, not the uncompiled Next.js application. The original React/TypeScript components, server actions, API routes, source styles, CMS configuration, build environment and Git history require the site's authorized project repository/source files. This archive does not pretend to contain them. The live content and layout are faithfully retained from the public responses; server-dependent features and Next.js client-side routing are not replicated. Links between captured routes use ordinary full-page loads. Form submissions, analytics, and any external API requests are blocked in the local preview.
 
 Public images, fonts, branding and compiled code remain subject to their original rights. This package is for private inspection/reference. Obtain permission before publishing or redistributing.
+
+## Vercel preview
+
+Run `npm run build` to regenerate the disposable `dist/` directory. The build uses the same page and asset rendering functions as the local server. Vercel serves the generated HTML with extensionless URLs using the root `vercel.json`. Use the repository root as the Vercel project root. The preview keeps the snapshot's noindex and disabled form submissions. Category navigation runs in the browser. The local www redirect does not apply to Vercel preview domains.
