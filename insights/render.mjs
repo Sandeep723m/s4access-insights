@@ -65,10 +65,10 @@ function landing(){
       <input type="search" id="query" aria-label="Search articles" placeholder="Search articles, topics or terms…" autocomplete="off" aria-controls="matches">
       <div id="matches" hidden></div>
     </div>
-    <article class="feature"><img src="${image}" alt=""><div>${tag('Latest article')}<a class="topic" href="${routes[latest.topic]}">${topics[latest.topic].label}</a>
-    <h2>${escape(latest.title)}</h2><p>${escape(latest.excerpt)}</p><a href="/blogs/${latest.slug}" class="button-green">Read article →</a></div></article>
     ${tag('Browse by category')}<h2>Find answers by the problem you are solving</h2>
     <div class="themes">${topics.map((t,i)=>`<a href="${routes[i]}"><h3>${escape(t.title)}</h3><p>${t.summary}</p><span>Explore →</span></a>`).join('')}</div>
+    <article class="feature"><img src="${image}" alt=""><div>${tag('Latest article')}<a class="topic" href="${routes[latest.topic]}">${topics[latest.topic].label}</a>
+    <h2>${escape(latest.title)}</h2><p>${escape(latest.excerpt)}</p><a href="/blogs/${latest.slug}" class="button-green">Read article →</a></div></article>
     <section id="articles"><h2>All articles</h2>
     <div class="article-controls">
       <div class="choices">${['All categories',...topics.map(t=>t.label)].map((label,i)=>`<button aria-pressed="${!i}">${escape(label)}</button>`).join('')}</div>

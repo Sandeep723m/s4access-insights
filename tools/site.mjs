@@ -51,6 +51,7 @@ export async function renderAsset(asset,type=mime[extname(asset.file)]||asset.co
    if(type.includes('text/css')){
      // Share the footer link layout with the two non-interactive address rows.
      const css=replaceExternal(data.toString('utf8'))
+       .replace('.footer-end{','footer .footer-end{height:auto;padding:0 50px}footer .footer-end .end{display:grid;place-items:center;min-height:50px;padding:12px 0}@media(max-width:800px){footer .footer-end{padding-inline:20px}}.footer-end{')
        .replace('.info-contact-inner a{','.info-contact-inner a,footer .info-contact-inner>span{')
        .replace('.info-contact-inner svg{','footer .info-contact-inner>span svg{margin-right:0!important}.info-contact-inner svg{');
      data=Buffer.from(css);
