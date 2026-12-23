@@ -15,9 +15,48 @@ tabs.forEach((tab,index)=>{
 })
 if(one('#catalog')) setupLibrary()
 
+function setupFloatingSearch(field,popup){
+  const dock=field.closest('.lookup')
+  const section=dock.parentElement
+  const footer=one('footer')
+  const nav=all('nav')
+  const viewport=window.visualViewport
+  let frame
+  function update(){
+    frame=null
+    const height=viewport?.height??innerHeight
+    const offset=viewport?.offsetTop??0
+    const keyboard=Math.max(0,innerHeight-height-offset)
+    const top=Math.max(offset,...nav.map(el=>el.getBoundingClientRect().bottom))
+    dock.style.setProperty('--keyboard',keyboard+'px')
+    dock.style.setProperty('--visible-height',Math.max(0,height+offset-top)+'px')
+
+    // Use layout coordinates for the scroll range so opening the keyboard
+    // does not move the trigger past a focused field.
+    const inContent=scrollY>0 && section.getBoundingClientRect().top<=innerHeight*.5
+    const show=inContent && footer.getBoundingClientRect().top>innerHeight
+    if(show===!dock.inert)return
+    if(!show){
+      popup.hidden=true
+      if(dock.contains(document.activeElement))document.activeElement.blur()
+    }
+    dock.inert=!show
+  }
+  function schedule(){
+    if(!frame)frame=requestAnimationFrame(update)
+  }
+  for(const target of [window,viewport]){
+    target?.addEventListener('scroll',schedule,{passive:true})
+    target?.addEventListener('resize',schedule)
+  }
+  new ResizeObserver(schedule).observe(one('#library'))
+  update()
+}
+
 function setupLibrary(){
   const {topics,posts}=JSON.parse(one('#catalog').textContent)
   const field=one('#query'), popup=one('#matches'), grid=one('#articles .stories')
+  setupFloatingSearch(field,popup)
   const more=one('#more'), heading=one('#articles h2'), sort=one('#articles select')
   const buttons=all('#articles .choices button')
   const cards=new Map(all('.stories a').map(el=>[el.pathname.split('/').pop(),el]))
@@ -82,13 +121,14 @@ function setupLibrary(){
       (hits.length?'<small>Articles</small>':'<small>No matches. Try a different term.</small>')+
       hits.slice(0,4).map(({post,snippet})=>`<a href="/blogs/${post.slug}"><small>${escape(topics[post.topic].label)}</small><strong>${escape(post.title)}</strong><span>${snippet}</span></a>`).join('')+
       (related?`<div><button>See all results (${hits.length}) →</button><a href="/services/${related.path}">${related.service} ↗</a></div>`:'')
+    popup.scrollTop=0
     if(popup.querySelector('button')) popup.querySelector('button').onclick=apply
   }
   one('#clear-results').onclick=()=>{field.value='';apply();buttons[0].focus()}
   field.oninput=field.onfocus=suggest
   field.onkeydown=e=>{
     if(e.key==='Enter')apply()
-    if(e.key==='ArrowDown'&&!popup.hidden){e.preventDefault();popup.querySelector('a')?.focus()}
+    if(['ArrowDown','ArrowUp'].includes(e.key)&&!popup.hidden){e.preventDefault();popup.querySelector('a')?.focus()}
   }
   one('.lookup').onkeydown=e=>{if(e.key==='Escape'){field.focus();popup.hidden=true}}
   for(const type of ['pointerdown','focusin'])document.addEventListener(type,e=>{

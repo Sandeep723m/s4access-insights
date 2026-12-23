@@ -24,6 +24,19 @@ const link = (t,i)=>`<a href="${routes[i]}">${escape(t.label)}</a>`
 function card(p,showTopic=true){
   return `<a class="story" href="/blogs/${p.slug}">${showTopic?tag(topics[p.topic].label):''}<h3>${escape(p.title)}</h3><p>${escape(p.excerpt)}</p><span class="read-more-btn-blue">Read more →</span></a>`
 }
+export function renderRecent(html,route){
+  const cards=posts.filter(p=>p.topic>=0 && '/blogs/'+p.slug!==route)
+    .slice(0,3).map(p=>card(p)).join('')
+  // A shadow root preserves the original light DOM for Next.js hydration.
+  const grid=JSON.stringify(`<link rel="stylesheet" href="/insights.css"><div id="library"><div class="stories">${cards}</div></div>`).replaceAll('<','\\u003c')
+  return html.replace('</head>',()=>`<link rel="stylesheet" href="/insights.css">
+    <script>
+      document.addEventListener('DOMContentLoaded',()=>{
+        const container=document.querySelector('.news-blogs-section-inner-blog-page .news-blogs-container')
+        if(container) container.attachShadow({mode:'open'}).innerHTML=${grid}
+      },{once:true})
+    </script></head>`)
+}
 function service(t){
   return `<a href="/services/${t.path}">${t.service} →</a>`
 }
@@ -46,17 +59,21 @@ function landing(){
   return `<header class="ink insights-banner"><div class="banner-copy">
     <h1 class="big-heading-text-white">SAP Access Management insights</h1>
     <p class="text-white">Practical perspectives on access risk, roles, audits, costs and the operating model behind SAP Access Management, written by S4Access specialists.</p>
-    <div class="lookup"><label for="query">Search articles</label>
-      <input type="search" id="query" placeholder="Search articles, topics or terms…" autocomplete="off" aria-controls="matches">
-      <div id="matches" hidden></div>
-    </div></div></header>
+  </div></header>
   <div class="bound">
+    <div class="lookup" role="search" inert>
+      <input type="search" id="query" aria-label="Search articles" placeholder="Search articles, topics or terms…" autocomplete="off" aria-controls="matches">
+      <div id="matches" hidden></div>
+    </div>
     <article class="feature"><img src="${image}" alt=""><div>${tag('Latest article')}<a class="topic" href="${routes[latest.topic]}">${topics[latest.topic].label}</a>
     <h2>${escape(latest.title)}</h2><p>${escape(latest.excerpt)}</p><a href="/blogs/${latest.slug}" class="button-green">Read article →</a></div></article>
     ${tag('Browse by category')}<h2>Find answers by the problem you are solving</h2>
     <div class="themes">${topics.map((t,i)=>`<a href="${routes[i]}"><h3>${escape(t.title)}</h3><p>${t.summary}</p><span>Explore →</span></a>`).join('')}</div>
-    <section id="articles"><div class="row-title"><h2>All articles</h2><label>Sort by <select><option>Latest first</option><option>Oldest first</option></select></label></div>
-    <div class="choices">${['All categories',...topics.map(t=>t.label)].map((label,i)=>`<button aria-pressed="${!i}">${escape(label)}</button>`).join('')}</div>
+    <section id="articles"><h2>All articles</h2>
+    <div class="article-controls">
+      <div class="choices">${['All categories',...topics.map(t=>t.label)].map((label,i)=>`<button aria-pressed="${!i}">${escape(label)}</button>`).join('')}</div>
+      <label>Sort by <select><option>Latest first</option><option>Oldest first</option></select></label>
+    </div>
     <template id="featured-card">${card(latest)}</template><button id="clear-results" hidden>Clear search ×</button><div id="status" role="status"></div><div class="stories">${posts.filter(p=>p.topic>=0&&p!==latest).map(p=>card(p)).join('')}</div>
     <button id="more" hidden>Load more articles</button></section>
   </div>

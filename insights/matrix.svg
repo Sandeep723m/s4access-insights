@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480">
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M0 0H48V48H0Z" fill="none" stroke="#72e2cc" stroke-opacity=".13"/>
+      <circle cx="24" cy="24" r="1.6" fill="#8cf9df" opacity=".3"/>
+    </pattern>
+    <radialGradient id="fade"><stop offset=".32" stop-color="white"/><stop offset="1"/></radialGradient>
+    <mask id="mask"><rect width="800" height="480" fill="url(#fade)"/></mask>
+    <rect id="tile" width="46" height="46" rx="3"/>
+  </defs>
+  <g mask="url(#mask)">
+    <rect width="800" height="480" fill="url(#grid)"/>
+    <g fill="#40ffc9">
+      <path d="M120 312H312V216H456V120H696" fill="none" stroke="#40ffc9" opacity=".55"/>
+      <use href="#tile" x="145" y="241" opacity=".17"/>
+      <use href="#tile" x="241" y="145" opacity=".08"/>
+      <use href="#tile" x="289" y="289" opacity=".18"/>
+      <use href="#tile" x="337" y="337" opacity=".22"/>
+      <use href="#tile" x="385" y="145" opacity=".12"/>
+      <use href="#tile" x="433" y="193" opacity=".29"/>
+      <use href="#tile" x="481" y="241" opacity=".12"/>
+      <use href="#tile" x="529" y="97" opacity=".32"/>
+      <use href="#tile" x="577" y="289" opacity=".18"/>
+      <circle cx="312" cy="312" r="4"/><circle cx="312" cy="216" r="4"/>
+      <circle cx="456" cy="216" r="4"/><circle cx="456" cy="120" r="4"/>
+    </g>
+  </g>
+</svg>
