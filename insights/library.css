@@ -14,7 +14,10 @@
 #library .theme-banner{padding:60px var(--gutter) 100px}
 #library .insights-banner::after{
   content:"";position:absolute;right:4%;top:46%;transform:translateY(-50%);
-  width:42%;height:88%;background:var(--cover,url("/insights/matrix.svg")) center/contain no-repeat;
+  width:42%;height:88%;background:var(--cover,var(--matrix,url("/insights/matrix.svg"))) center/contain no-repeat;
+}
+@media(prefers-reduced-motion:no-preference){
+  #library .insights-banner{--matrix:url("/insights/matrix.svg#animate")}
 }
 #library .insights-banner{
   position:relative;display:flex;align-items:center;min-height:calc(80vh - 120px);

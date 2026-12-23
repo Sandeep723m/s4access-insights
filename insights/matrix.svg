@@ -1,28 +1,98 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480">
+<svg id="animate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480">
+  <style>
+    /* The leading edge travels two grid cells per second. The last two
+       seconds let the trail fade out before the next pass. */
+    .signal { display: none }
+    :target .signal { display: inline }
+    .trail {
+      stroke-dasharray: var(--length) 960px;
+      animation: trace 10s linear infinite;
+    }
+    @keyframes trace {
+      from { stroke-dashoffset: var(--length) }
+      to { stroke-dashoffset: calc(var(--length) - 960px) }
+    }
+    /* Percentages follow the distance along the route, including turns. */
+    .light { animation: travel 10s linear infinite }
+    @keyframes travel {
+      0% { transform: translate(120px,312px); opacity: 0 }
+      6% { opacity: 1 }
+      20% { transform: translate(312px,312px) }
+      30% { transform: translate(312px,216px) }
+      45% { transform: translate(456px,216px) }
+      55% { transform: translate(456px,120px) }
+      74% { opacity: 1 }
+      80%,100% { transform: translate(696px,120px); opacity: 0 }
+    }
+    :target .response {
+      animation: dissolve 10s ease-in-out infinite;
+      animation-delay: calc(var(--arrival) - 1s);
+    }
+    @keyframes dissolve {
+      0%, 100% { opacity: 0 }
+      10% { opacity: .42 }
+      40% { opacity: 0 }
+    }
+    :target .ambient {
+      animation: drift 10s ease-in-out infinite;
+      animation-delay: var(--delay);
+    }
+    @keyframes drift {
+      0%, 100% { opacity: .04 }
+      45% { opacity: .21 }
+    }
+  </style>
   <defs>
     <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
       <path d="M0 0H48V48H0Z" fill="none" stroke="#72e2cc" stroke-opacity=".13"/>
       <circle cx="24" cy="24" r="1.6" fill="#8cf9df" opacity=".3"/>
     </pattern>
     <radialGradient id="fade"><stop offset=".32" stop-color="white"/><stop offset="1"/></radialGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#eaffff"/>
+      <stop offset=".16" stop-color="#75ffdf" stop-opacity=".95"/>
+      <stop offset=".37" stop-color="#40ffc9" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#40ffc9" stop-opacity="0"/>
+    </radialGradient>
     <mask id="mask"><rect width="800" height="480" fill="url(#fade)"/></mask>
     <rect id="tile" width="46" height="46" rx="3"/>
+    <path id="route" d="M120 312H312V216H456V120H696"/>
   </defs>
   <g mask="url(#mask)">
     <rect width="800" height="480" fill="url(#grid)"/>
     <g fill="#40ffc9">
-      <path d="M120 312H312V216H456V120H696" fill="none" stroke="#40ffc9" opacity=".55"/>
-      <use href="#tile" x="145" y="241" opacity=".17"/>
-      <use href="#tile" x="241" y="145" opacity=".08"/>
+      <use href="#tile" x="145" y="241" opacity=".17" class="ambient" style="--delay:-3s"/>
+      <use href="#tile" x="241" y="145" opacity=".08" class="ambient" style="--delay:-1s"/>
       <use href="#tile" x="289" y="289" opacity=".18"/>
-      <use href="#tile" x="337" y="337" opacity=".22"/>
-      <use href="#tile" x="385" y="145" opacity=".12"/>
+      <use href="#tile" x="337" y="337" opacity=".22" class="ambient" style="--delay:-9s"/>
+      <use href="#tile" x="385" y="145" opacity=".12" class="ambient" style="--delay:-8s"/>
       <use href="#tile" x="433" y="193" opacity=".29"/>
-      <use href="#tile" x="481" y="241" opacity=".12"/>
+      <use href="#tile" x="481" y="241" opacity=".12" class="ambient" style="--delay:-7s"/>
       <use href="#tile" x="529" y="97" opacity=".32"/>
-      <use href="#tile" x="577" y="289" opacity=".18"/>
+      <use href="#tile" x="577" y="289" opacity=".18" class="ambient" style="--delay:-5s"/>
+      <g opacity="0" class="response" style="--arrival:2s"><use href="#tile" x="289" y="289"/></g>
+      <g opacity="0" class="response" style="--arrival:3s"><use href="#tile" x="289" y="193"/></g>
+      <g opacity="0" class="response" style="--arrival:4.5s"><use href="#tile" x="433" y="193"/></g>
+      <g opacity="0" class="response" style="--arrival:5.5s"><use href="#tile" x="433" y="97"/></g>
+      <g opacity="0" class="response" style="--arrival:6.5s"><use href="#tile" x="529" y="97"/></g>
+      <g fill="none" stroke="#40ffc9" stroke-linecap="round" stroke-linejoin="round">
+        <use href="#route" opacity=".55"/>
+      </g>
       <circle cx="312" cy="312" r="4"/><circle cx="312" cy="216" r="4"/>
       <circle cx="456" cy="216" r="4"/><circle cx="456" cy="120" r="4"/>
+      <g class="signal">
+        <g fill="none" stroke="#40ffc9" stroke-linecap="round" stroke-linejoin="round">
+          <use href="#route" class="trail" style="--length:144px" stroke-width="2" opacity=".35"/>
+          <use href="#route" class="trail" style="--length:96px" stroke-width="2.5" opacity=".6"/>
+          <use href="#route" class="trail" style="--length:60px" stroke-width="3"/>
+          <use href="#route" class="trail" style="--length:34px" stroke-width="4" stroke="#90ffe4"/>
+          <use href="#route" class="trail" style="--length:14px" stroke-width="5" stroke="#dafff8"/>
+        </g>
+        <g class="light">
+          <circle r="25" fill="url(#halo)"/>
+          <circle r="5" fill="white"/>
+        </g>
+      </g>
     </g>
   </g>
 </svg>
