@@ -43,7 +43,7 @@ function service(t){
 function theme(t){
   return `<header class="ink theme-banner"><div class="banner-copy">
     <div class="crumb"><a href="/insights">Insights</a> / ${escape(t.label)}</div>
-    ${tag('Theme')}<h1 class="big-heading-text-white">${escape(t.title)}</h1>
+    <h1 class="big-heading-text-white">${escape(t.title)}</h1>
     <p class="text-white">${t.intro}</p>${t.detail?`<p class="text-white">${t.detail}</p>`:''}
   </div></header>
   <div class="bound theme-content">
