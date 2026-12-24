@@ -47,11 +47,11 @@ function theme(t){
     <p class="text-white">${t.intro}</p>${t.detail?`<p class="text-white">${t.detail}</p>`:''}
   </div></header>
   <div class="bound theme-content">
-    <h2>Articles in this theme</h2><div class="stories pair">${posts.filter(p=>t.posts.includes(p.slug)).map(p=>card(p,false)).join('')}</div>
+    <h2>Articles in this category</h2><div class="stories pair">${posts.filter(p=>t.posts.includes(p.slug)).map(p=>card(p,false)).join('')}</div>
     <aside><h3>${escape(t.question)}</h3>${service(t)}<a class="button-green" href="/contact">Talk to an expert ↗</a></aside>
     <h2>Frequently asked questions</h2>
     ${t.faq.map(([q,a],i)=>`<details ${i?'':'open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}
-    <h3 class="others">Explore other themes</h3><div class="choices">${topics.map((v,i)=>v===t?'':link(v,i)).join('')}</div>
+    <h3 class="others">Explore other categories</h3><div class="choices">${topics.map((v,i)=>v===t?'':link(v,i)).join('')}</div>
   </div>
   <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:t.faq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))})}</script>`
 }
